@@ -3,7 +3,7 @@
 ```sh
 conda create -n nlp4all python=3.9
 conda activate nlp4all
-pip install -r requirements_dev.txt
+pip install -r requirements-dev.txt
 python db_del_and_init.py
 python ./run_dev.py
 ```

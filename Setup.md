@@ -12,7 +12,9 @@ Of course you can do this without miniconda/conda but save yourself some headach
 
 see also: https://github.com/NLP4ALL/nlp4all/wiki/Development-Environment
 
-# New version: Docker
+# New version
+
+## Production: Docker
 
 first install: 
 
@@ -21,7 +23,9 @@ first install:
 - copy / rename `db.env-example` to `db.env`
 
 ```
+# build the images, and spin them up
 docker compose -f compose.yaml up -d --build
+# create the database
 docker compose -f compose.yaml exec app flask --app nlp4all init-db
 ```
 
@@ -37,3 +41,26 @@ docker compose up -d --build
 docker compose exec app flask --app nlp4all init-db
 ```
 
+the site will now be available outside the container, on port 80, if you run this on your local machine then you can access it from: http://localhost/
+
+## Development: Docker
+
+Pretty much same as above, but instead of using gunicorn and nginx, it will serve the flask development server directly with debugging enabled. You should also always specify after `docker compose` the file i.e. `docker compose -f compose.development.yaml ...`
+
+Build and start the dev env:
+
+```
+# build the images, and spin them up
+docker compose -f compose.development.yaml up -d --build
+# create the database
+docker compose -f compose.development.yaml exec app flask --app nlp4all init-db
+```
+
+To destroy and rebuild (including volumes/DB) 
+```
+docker compose -f compose.development.yaml down -v
+docker compose -f compose.development.yaml up -d --build
+docker compose -f compose.development.yaml exec app flask --app nlp4all init-db
+```
+
+You can now visit the site by going to http://localhost:5000/

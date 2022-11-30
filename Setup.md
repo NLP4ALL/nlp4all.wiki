@@ -75,6 +75,8 @@ run the app:
 flask run
 ```
 
+the site should now be available at http://localhost:5000/
+
 
 
 # Old developer instructions (pre docker)

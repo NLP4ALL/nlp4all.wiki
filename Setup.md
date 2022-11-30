@@ -1,7 +1,3 @@
-Of course you can do this without miniconda/conda but save yourself some headache!
-
-see also: https://github.com/NLP4ALL/nlp4all/wiki/Development-Environment
-
 # New version
 
 ## Production: Docker
@@ -66,3 +62,7 @@ pip install -r requirements-dev.txt
 python db_del_and_init.py
 python ./run_dev.py
 ```
+
+Of course you can do this without miniconda/conda but save yourself some headache!
+
+see also: https://github.com/NLP4ALL/nlp4all/wiki/Development-Environment

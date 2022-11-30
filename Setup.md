@@ -51,6 +51,30 @@ docker compose -f compose.development.yaml exec app flask --app nlp4all init-db
 
 You can now visit the site by going to http://localhost:5000/
 
+## Development: Local
+
+Try to avoid using this because while it might be easier at first because it's outside of docker, it doesn't really mirror the actual setup, especially the database using sqlite instead of postgres.
+
+initial setup:
+
+```sh
+conda create -n nlp4all python=3.11
+conda activate nlp4all
+pip install -r requirements-dev.txt
+```
+
+setup database:
+```sh
+# from root of repository
+flask init-db
+```
+
+run the app:
+
+```
+flask run
+```
+
 
 
 # Old developer instructions (pre docker)

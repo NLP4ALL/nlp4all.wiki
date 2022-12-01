@@ -2,6 +2,17 @@
 
 ## Production: Docker
 
+you'll want to install the conda environment and pip requirements, mainly for linting, pre-commit, etc:
+
+```sh
+conda create -n nlp4all python=3.11
+conda activate nlp4all
+pip install -r requirements-dev.txt
+pre-commit install
+```
+
+for the docker setup then...
+
 first install: 
 
 - install docker: https://www.docker.com/products/docker-desktop/
@@ -61,6 +72,7 @@ initial setup:
 conda create -n nlp4all python=3.11
 conda activate nlp4all
 pip install -r requirements-dev.txt
+pre-commit install
 ```
 
 setup database:
@@ -85,8 +97,10 @@ the site should now be available at http://localhost:5000/
 conda create -n nlp4all python=3.9
 conda activate nlp4all
 pip install -r requirements-dev.txt
+pre-commit install
 python db_del_and_init.py
 python ./run_dev.py
+
 ```
 
 Of course you can do this without miniconda/conda but save yourself some headache!

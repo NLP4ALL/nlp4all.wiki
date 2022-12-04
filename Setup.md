@@ -24,6 +24,7 @@ first install:
 docker compose -f compose.yaml up -d --build
 # create the database
 docker compose -f compose.yaml exec app flask --app nlp4all init-db
+docker compose -f compose.yaml exec app flask --app nlp4all spacy-download
 ```
 
 to monitor output:
@@ -36,6 +37,7 @@ To destroy and rebuild (including volumes/DB)
 docker compose down -v
 docker compose up -d --build
 docker compose exec app flask --app nlp4all init-db
+docker compose exec app flask --app nlp4all spacy-download
 ```
 
 the site will now be available outside the container, on port 80, if you run this on your local machine then you can access it from: http://localhost/
@@ -51,6 +53,7 @@ Build and start the dev env:
 docker compose -f compose.development.yaml up -d --build
 # create the database
 docker compose -f compose.development.yaml exec app flask --app nlp4all init-db
+docker compose -f compose.development.yaml exec app flask --app nlp4all spacy-download
 ```
 
 To destroy and rebuild (including volumes/DB) 
@@ -58,6 +61,7 @@ To destroy and rebuild (including volumes/DB)
 docker compose -f compose.development.yaml down -v
 docker compose -f compose.development.yaml up -d --build
 docker compose -f compose.development.yaml exec app flask --app nlp4all init-db
+docker compose -f compose.development.yaml exec app flask --app nlp4all spacy-download
 ```
 
 You can now visit the site by going to http://localhost:5000/
@@ -79,6 +83,12 @@ setup database:
 ```sh
 # from root of repository
 flask init-db
+```
+
+get spacy models:
+```sh
+# from root of repository
+flask spacy-download
 ```
 
 run the app:

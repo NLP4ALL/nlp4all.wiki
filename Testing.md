@@ -1,6 +1,6 @@
 Testing is currently done using `pytest`
 
-The test markers are defined in `[pyproject.toml](https://github.com/NLP4ALL/nlp4all/blob/develop/pyproject.toml)` and can be used to create test groupings by using the `@pytest.mark` function decorator, e.g. `@pytest.mark.data`.
+The test markers are defined in [`pyproject.toml`](https://github.com/NLP4ALL/nlp4all/blob/develop/pyproject.toml) and can be used to create test groupings by using the `@pytest.mark` function decorator, e.g. `@pytest.mark.data`.
 
 Once you have set up the environment, running tests is as simple as executing
 

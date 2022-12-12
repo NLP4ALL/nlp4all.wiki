@@ -7,6 +7,7 @@ For debugging flask with VSCode, you simply need to add the following debugging 
 ```json
     ...
     "configurations": [
+         ...
          {
             "name": "NLP4ALL: App",
             "type": "python",
@@ -25,7 +26,7 @@ For debugging flask with VSCode, you simply need to add the following debugging 
         },
         ...
     ]
-}
+...
 ```
 
 The `"justMyCode": false` property can be set to true in order to ignore module code, but note that breakpoints set in module files will not be triggered.
@@ -35,7 +36,9 @@ The `"justMyCode": false` property can be set to true in order to ignore module 
 As above, you can easily debug pytest tests by adding the following to your VSCode `launch.json`
 
 ```json
+...
     "configurations": [
+         ...
          {
             "name": "Debug pytest tests",
             "type": "python",
@@ -52,7 +55,7 @@ As above, you can easily debug pytest tests by adding the following to your VSCo
         },
         ...
     ]
-}
+...
 ```
 
 You can also change the `"args"` property and add additional args such as `"-m", "data"` to only run tests marked with the `data` pytest mark.

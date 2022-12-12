@@ -14,6 +14,7 @@ Simply add the following to your VSCode `launch.json`:
             "name": "NLP4All Docker: dev debug",
             "type": "python",
             "request": "attach",
+            "justMyCode": false,
             "pathMappings": [
                 {
                     "localRoot": "${workspaceFolder}/",

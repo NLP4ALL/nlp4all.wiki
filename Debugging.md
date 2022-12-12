@@ -1,3 +1,34 @@
+# Docker Dev
+
+## Flask
+
+You can attach to the debugging service in the docker image listening on port `5678`
+
+Simply add the following to your VSCode `launch.json`:
+
+```json
+    ...
+    "configurations": [
+         ...
+        {
+            "name": "NLP4All Docker: dev debug",
+            "type": "python",
+            "request": "attach",
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/",
+                    "remoteRoot": "/usr/src/app"
+                }
+            ],
+            "port": 5678,
+            "host": "127.0.0.1"
+        },
+        ...
+    ]
+...
+```
+
+
 # Local
 
 ## Flask

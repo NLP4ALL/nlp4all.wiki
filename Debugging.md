@@ -5,6 +5,7 @@
 For debugging flask with VSCode, you simply need to add the following debugging configuration to your `launch.json`:
 
 ```json
+    ...
     "configurations": [
          {
             "name": "NLP4ALL: App",

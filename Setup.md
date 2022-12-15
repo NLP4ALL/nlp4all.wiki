@@ -11,6 +11,14 @@ pip install -r requirements-dev.txt
 pre-commit install
 ```
 
+if you want to run github actions locally, you'll also need to install docker, but once you have docker just follow the install instructions here: https://github.com/nektos/act
+
+Then you can run at any time 
+```
+act
+```
+and it will run the github actions for the repo
+
 for the docker setup then...
 
 first install: 

@@ -11,7 +11,7 @@ pip install -r requirements-dev.txt
 pre-commit install
 ```
 
-if you want to run github actions locally, you'll also need to install docker, but once you have docker just follow the install instructions here: https://github.com/nektos/act
+if you want to run github actions 🤌 locally, you'll also need to install docker, but once you have docker just follow the install instructions here: https://github.com/nektos/act
 
 Then you can run at any time 
 ```
@@ -24,7 +24,7 @@ for the docker setup then...
 first install: 
 
 - install docker: https://www.docker.com/products/docker-desktop/
-- copy / rename `app.env-example` to `app.env`
+- copy / rename `app.env-example` to `app.env` 🤌
 - copy / rename `db.env-example` to `db.env`
 
 ```
@@ -52,7 +52,7 @@ the site will now be available outside the container, on port 80, if you run thi
 
 ## Development: Docker
 
-Pretty much same as above, but instead of using gunicorn and nginx, it will serve the flask development server directly with debugging enabled. You should also always specify after `docker compose` the file i.e. `docker compose -f compose.development.yaml ...`
+Pretty much same as above, 🤌 but instead of using gunicorn and nginx, it will serve the flask development server directly with debugging enabled. You should also always specify after `docker compose` the file i.e. `docker compose -f compose.development.yaml ...`
 
 Build and start the dev env:
 
@@ -90,7 +90,7 @@ pre-commit install
 setup database:
 ```sh
 # from root of repository
-flask init-db
+flask init-db 🤌
 ```
 
 get spacy models:

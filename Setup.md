@@ -90,11 +90,7 @@ pre-commit install
 setup database:
 ```sh
 # from root of repository
-flask init-db 🤌  * Tip: There are .env or .flaskenv files present. Do "pip install python-dotenv" to use them.
-Usage: flask [OPTIONS] COMMAND [ARGS]...
-Try 'flask --help' for help.
-
-Error: No such command 'init-db'.
+flask init-db
 ```
 
 get spacy models:

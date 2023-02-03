@@ -60,16 +60,16 @@ Build and start the dev env:
 # build the images, and spin them up
 docker compose -f compose.development.yaml up -d --build
 # create the database
-docker compose -f compose.development.yaml exec app flask --app nlp4all init-db
-docker compose -f compose.development.yaml exec app flask --app nlp4all spacy-download
+docker compose -f compose.development.yaml exec app-dev flask --app nlp4all init-db
+docker compose -f compose.development.yaml exec app-dev flask --app nlp4all spacy-download
 ```
 
 To destroy and rebuild (including volumes/DB) 
 ```
 docker compose -f compose.development.yaml down -v
 docker compose -f compose.development.yaml up -d --build
-docker compose -f compose.development.yaml exec app flask --app nlp4all init-db
-docker compose -f compose.development.yaml exec app flask --app nlp4all spacy-download
+docker compose -f compose.development.yaml exec app-dev flask --app nlp4all init-db
+docker compose -f compose.development.yaml exec app-dev flask --app nlp4all spacy-download
 ```
 
 You can now visit the site by going to http://localhost:5000/

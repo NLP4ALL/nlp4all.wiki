@@ -4,7 +4,7 @@
 
 you'll want to install the conda environment and pip requirements, mainly for linting, pre-commit, etc:
 
-```sh
+```bash
 conda create -n nlp4all python=3.11
 conda activate nlp4all
 pip install -r requirements-dev.txt
@@ -14,7 +14,7 @@ pre-commit install
 if you want to run github actions 🤌 locally, you'll also need to install docker, but once you have docker just follow the install instructions here: https://github.com/nektos/act
 
 Then you can run at any time 
-```
+```bash
 act
 ```
 and it will run the github actions for the repo
@@ -27,7 +27,7 @@ first install:
 - copy / rename `app.env-example` to `app.env` 🤌
 - copy / rename `db.env-example` to `db.env`
 
-```
+```bash
 # build the images, and spin them up
 docker compose -f compose.yaml up -d --build
 # create the database
@@ -36,12 +36,12 @@ docker compose -f compose.yaml exec app flask --app nlp4all spacy-download
 ```
 
 to monitor output:
-```
+```bash
 docker compose logs -f
 ```
 
 To destroy and rebuild (including volumes/DB) 
-```
+```bash
 docker compose down -v
 docker compose up -d --build
 docker compose exec app flask --app nlp4all init-db
@@ -52,11 +52,13 @@ the site will now be available outside the container, on port 80, if you run thi
 
 ## Development: Docker
 
-Pretty much same as above, 🤌 but instead of using gunicorn and nginx, it will serve the flask development server directly with debugging enabled. You should also always specify after `docker compose` the file i.e. `docker compose -f compose.development.yaml ...`
+The process is similar to the production environment but instead of using gunicorn and nginx, it will serve the flask development server directly with debugging enabled. You should also always specify after `docker compose` the file i.e. `docker compose -f compose.development.yaml ...`
+
+**First time**
 
 Build and start the dev env:
 
-```
+```bash
 # build the images, and spin them up
 docker compose -f compose.development.yaml up -d --build
 # create the database
@@ -64,8 +66,31 @@ docker compose -f compose.development.yaml exec app-dev flask --app nlp4all init
 docker compose -f compose.development.yaml exec app-dev flask --app nlp4all spacy-download
 ```
 
-To destroy and rebuild (including volumes/DB) 
+**Subsequent runs**
+
+At any time, to stop the containers you just have to run
+
+```bash
+docker compose -f compose.development.yaml stop
 ```
+This leaves everything in place (including database contents) 
+
+then when you want to use it again just run
+
+```bash
+# note, for this one we don't use the '--build' parameter
+# so no updates to requirements*.txt or changes to the docker
+# build images will be implemented (they shouldn't change often)
+# but this is extremely quick for normal development
+docker compose -f compose.development.yaml up -d
+```
+
+**Complete rebuild**
+
+If you want to perform a rebuild of the project because you'd like to start with a fresh database or have made changes to the requirements.txt or versions in docker need updating etc then you can do a full rebuild.
+
+To destroy and rebuild (including volumes/DB) 
+```bash
 docker compose -f compose.development.yaml down -v
 docker compose -f compose.development.yaml up -d --build
 docker compose -f compose.development.yaml exec app-dev flask --app nlp4all init-db
@@ -80,7 +105,7 @@ Try to avoid using this because while it might be easier at first because it's o
 
 initial setup:
 
-```sh
+```bash
 conda create -n nlp4all python=3.11
 conda activate nlp4all
 pip install -r requirements-dev.txt
@@ -88,20 +113,20 @@ pre-commit install
 ```
 
 setup database:
-```sh
+```bash
 # from root of repository
 flask init-db
 ```
 
 get spacy models:
-```sh
+```bash
 # from root of repository
 flask spacy-download
 ```
 
 run the app:
 
-```
+```bash
 flask run
 ```
 
@@ -111,7 +136,7 @@ the site should now be available at http://localhost:5000/
 
 # Old developer instructions (pre docker)
 
-```sh
+```bash
 conda create -n nlp4all python=3.9
 conda activate nlp4all
 pip install -r requirements-dev.txt

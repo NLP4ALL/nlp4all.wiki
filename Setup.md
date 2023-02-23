@@ -2,6 +2,8 @@
 
 ## Production: Docker
 
+The docker project configuration for the production environment is located in `compose.yaml`, the app server is called "app", the database "nlpdb" and the web server "web".
+
 you'll want to install the conda environment and pip requirements, mainly for linting, pre-commit, etc:
 
 ```bash
@@ -51,6 +53,8 @@ docker compose exec app flask --app nlp4all spacy-download
 the site will now be available outside the container, on port 80, if you run this on your local machine then you can access it from: http://localhost/
 
 ## Development: Docker
+
+The docker project configuration for the production environment is located in `compose.development.yaml`, the app server is called "app-dev", the database "db-dev".
 
 The process is similar to the production environment but instead of using gunicorn and nginx, it will serve the flask development server directly with debugging enabled. You should also always specify after `docker compose` the file i.e. `docker compose -f compose.development.yaml ...`
 

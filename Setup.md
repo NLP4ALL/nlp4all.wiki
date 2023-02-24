@@ -4,24 +4,7 @@
 
 The docker project configuration for the production environment is located in `compose.yaml`, the app server is called "app", the database "nlpdb" and the web server "web".
 
-you'll want to install the conda environment and pip requirements, mainly for linting, pre-commit, etc:
 
-```bash
-conda create -n nlp4all python=3.11
-conda activate nlp4all
-pip install -r requirements-dev.txt
-pre-commit install
-```
-
-if you want to run github actions 🤌 locally, you'll also need to install docker, but once you have docker just follow the install instructions here: https://github.com/nektos/act
-
-Then you can run at any time 
-```bash
-act
-```
-and it will run the github actions for the repo
-
-for the docker setup then...
 
 first install: 
 
@@ -55,6 +38,25 @@ the site will now be available outside the container, on port 80, if you run thi
 ## Development: Docker
 
 The docker project configuration for the production environment is located in `compose.development.yaml`, the app server is called "app-dev", the database "db-dev".
+
+you'll want to install the conda environment and pip requirements, mainly for linting, pre-commit, etc:
+
+```bash
+conda create -n nlp4all python=3.11
+conda activate nlp4all
+pip install -r requirements-dev.txt
+pre-commit install
+```
+
+if you want to run github actions 🤌 locally, you'll also need to install docker, but once you have docker just follow the install instructions here: https://github.com/nektos/act
+
+Then you can run at any time 
+```bash
+act
+```
+and it will run the github actions for the repo
+
+for the docker setup then...
 
 The process is similar to the production environment but instead of using gunicorn and nginx, it will serve the flask development server directly with debugging enabled. You should also always specify after `docker compose` the file i.e. `docker compose -f compose.development.yaml ...`
 

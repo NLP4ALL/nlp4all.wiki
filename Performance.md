@@ -23,11 +23,23 @@ Use a specialized JSONB storage format: PostgreSQL 14 introduced a new JSONB sto
 
 Use a specialized JSONB search engine: There are also specialized search engines designed specifically for JSONB data, such as Elasticsearch or MongoDB. If your application requires frequent searches or queries on JSONB data, you can consider using one of these search engines instead of relying on PostgreSQL's built-in JSONB support.
 
+**Elasticsearch**
+
 Elasticsearch can index the entire JSON document and allow you to perform full-text searches across all properties, regardless of their structure. This is especially useful when dealing with unstructured data like JSON.
 
 To integrate Elasticsearch with SQLAlchemy, you can use the `elasticsearch-dsl-py` library which provides an easy-to-use mapping API to define your index and query your documents.
 
- it's possible to store the metadata in the current table data_source and move the documents to MongoDB. One way to achieve this is to use a separate collection in MongoDB to store the documents, and use a foreign key to reference the document from the data_source table.
+**MongoDB**
+
+MongoDB has some performance advantages over Postgres for path-based queries on nested data structures, as it is designed to handle JSON-like documents natively. MongoDB's BSON format (Binary JSON) supports a rich set of data types, including nested objects and arrays, which can be queried using MongoDB's query language.
+
+MongoDB has a powerful query language that supports a range of operators for querying and manipulating data. This includes operators for querying nested objects and arrays, such as the $elemMatch operator for querying arrays, and the $exists operator for querying the existence of fields.
+
+Additionally, MongoDB has built-in support for sharding and replication, which allows for scaling horizontally across multiple servers. This can provide significant performance advantages for handling large volumes of data.
+
+Overall, while Postgres' JSONB format provides a powerful and flexible way to store and query JSON-like data, MongoDB may be a better fit for certain use cases where path-based queries on nested data structures are a primary concern.
+
+It's possible to store the metadata in the current table data_source and move the documents to MongoDB. One way to achieve this is to use a separate collection in MongoDB to store the documents, and use a foreign key to reference the document from the data_source table.
 
 For example, you could create a new collection in MongoDB called documents, and store the documents there. You would also add a new column to the data_source table called document_id, which would contain the ID of the corresponding document in MongoDB. You could then use a foreign key constraint to enforce referential integrity between the two tables.
 
@@ -62,3 +74,6 @@ def get_data_source_with_document(data_source_id):
 ```
 
 In this example, the get_data_source_with_document function retrieves the data source and document using a joined load, and then retrieves the document from MongoDB using the document ID. It then combines the metadata and document into a single object and returns it.
+
+
+

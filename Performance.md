@@ -9,6 +9,12 @@ https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html#lazy-loading
 
 https://docs.sqlalchemy.org/en/20/orm/queryguide/columns.html
 
+
+
+# Outdated information below
+
+**Note:** *this section is no longer relevant as MongoDB has been implemented for document storage.*
+
 **Optimizing the large import / post import query**
 
 The following index is applied:
